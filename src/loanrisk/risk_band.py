@@ -7,11 +7,13 @@ def risk_band(score, notes=None):
         notes = []
     try:
         value = float(raw)
-    except ValueError:
+    except (ValueError, TypeError):
         return "invalid"
+
     notes.append("score " + str(value) + " checked")
-    if value >= 755:
+
+    if value >= 745:
         return "low"
-    elif value >= 675:
+    elif value >= 685:
         return "medium"
     return "high"
